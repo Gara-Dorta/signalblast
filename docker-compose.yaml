@@ -12,6 +12,9 @@ services:
     environment:
       - MODE=json-rpc
       - JSON_RPC_TRUST_NEW_IDENTITIES=always
+      # Only fetch messages while signalblast is connected, otherwise messages that arrive while signalblast is down,
+      # e.g. during a reboot or an update, are dropped instead of staying queued in the Signal servers
+      - JSON_RPC_RECEIVE_MODE=manual
     security_opt:
       - no-new-privileges:true
     # Needed with no-new-privileges, the image runs as 1000:1000 and s6 has to write to /run

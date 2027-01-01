@@ -4,7 +4,7 @@
 # Build the wheel
 ###########################
 # The wheel is the same for all platforms, so it is built once on the platform doing the build
-FROM --platform=$BUILDPLATFORM python:3.14.8-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS builder
+FROM --platform=$BUILDPLATFORM python:3.15.3-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.11.14@sha256:1025398289b62de8269e70c45b91ffa37c373f38118d7da036fb8bb8efc85d97 /uv /bin/
 
 # The git metadata is not in the build context, so hatch-vcs takes the version from here
@@ -23,7 +23,7 @@ RUN uv build --wheel --build-constraint build-constraints.txt --require-hashes -
 ###########################
 # Final image
 ###########################
-FROM python:3.14.8-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+FROM python:3.15.3-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 # useradd writes the current date to /etc/shadow, and pip the source timestamps to the .pyc files, unless this is set
 ARG SOURCE_DATE_EPOCH
